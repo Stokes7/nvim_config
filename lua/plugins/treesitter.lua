@@ -1,16 +1,18 @@
 return {
 	"nvim-treesitter/nvim-treesitter",
-	branch = "master",
-	event = { "BufReadPost", "BufNewFile" },
+	branch = "main",
+	-- `main` does not support lazy-loading
+	lazy = false,
+	-- parsers must match the plugin's queries, so update them together
 	build = ":TSUpdate",
-	main = "nvim-treesitter",
-	opts = {},
-	config = function(_, opts)
-		pcall(function()
-			require("nvim-treesitter.install").prefer_git = true
-		end)
+	config = function()
+		local ts = require("nvim-treesitter")
 
-		local langs = {
+		-- Parsers and queries go to stdpath("data")/site (the default install_dir)
+		ts.setup({})
+
+		-- Async and a no-op for parsers that are already installed
+		ts.install({
 			"bash",
 			"bibtex",
 			"c",
@@ -31,26 +33,9 @@ return {
 			"typst",
 			"vim",
 			"vimdoc",
-		}
+		})
 
-		local ok_configs, configs = pcall(require, "nvim-treesitter.configs")
-		if ok_configs then
-			configs.setup({
-				ensure_installed = langs,
-				highlight = {
-					enable = true,
-					disable = { "tex", "latex" }, -- VimTeX owns tex highlighting/conceal
-				},
-			})
-		else
-			local ts = require("nvim-treesitter")
-			ts.setup(opts)
-			if ts.install then
-				ts.install(langs)
-			end
-		end
-
-		-- The `main` branch does not enable anything on its own.
+		-- `main` does not enable anything on its own.
 		-- VimTeX owns tex highlighting/conceal, so treesitter stays out of it.
 		local no_highlight = { tex = true, latex = true }
 
