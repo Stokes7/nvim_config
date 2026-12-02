@@ -82,7 +82,7 @@ require("lazy").setup({
 	require("plugins.misc"),
 	require("plugins.typst"),
 	require("plugins.typr"),
-	require("plugins.copilot"),
+	require("plugins.minuet"),
 	require("plugins.molten"),
 	require("plugins.markdown-preview"),
 	require("plugins.render-markdown"),
