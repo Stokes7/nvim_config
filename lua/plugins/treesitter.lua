@@ -18,6 +18,7 @@ return {
 			"c",
 			"cmake",
 			"cpp",
+			"cuda",
 			"diff",
 			"fortran",
 			"html",

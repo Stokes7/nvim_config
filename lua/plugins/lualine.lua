@@ -93,7 +93,7 @@ return {
 				lualine_c = { filename },
 				lualine_x = {
 					{
-						-- Jupyter kernel of the open notebook (set in plugins/jupynvim.lua)
+						-- Jupyter kernel of the open notebook (jupynvim keeps it in nb.kernel_spec)
 						function()
 							local nb = require("jupynvim.notebook").get(vim.api.nvim_get_current_buf())
 							if nb and nb.kernel_error then
@@ -101,7 +101,8 @@ return {
 							elseif nb and nb.kernel_starting then
 								return "󱗕 starting…"
 							elseif nb and nb.kernel_started then
-								return "󱗕 " .. (vim.b.jupynvim_kernel or "?")
+								local spec = nb.kernel_spec or {}
+								return "󱗕 " .. (spec.name or spec.display_name or "?")
 							end
 							return "󱗕 no kernel"
 						end,
