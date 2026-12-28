@@ -23,7 +23,10 @@ local opts = { noremap = true, silent = true }
 vim.keymap.set("n", "<C-s>", "<cmd>w<CR>", { desc = "Save file" })
 
 -- Save file without auto-formatting
-vim.keymap.set("n", "<leader>fn", "<cmd>noautocmd w<CR>", { desc = "Save without autocommands" })
+-- Notebooks need a normal :w, jupynvim saves them through an autocommand
+vim.keymap.set("n", "<leader>fn", function()
+	return vim.api.nvim_buf_get_name(0):match("%.ipynb$") and "<cmd>w<CR>" or "<cmd>noautocmd w<CR>"
+end, { expr = true, desc = "Save without autocommands" })
 
 -- Quit file
 -- In a git diff (fugitive), close the commit side and turn diff off; otherwise :q
